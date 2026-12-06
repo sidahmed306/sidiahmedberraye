@@ -68,7 +68,7 @@ export function Contact() {
       value: profile.phone,
       href: `https://wa.me/${profile.whatsapp.replace(/\D/g, "")}`,
     },
-    { icon: LinkedinIcon, label: "linkedin", value: "sidahmed-dev", href: profile.linkedin },
+    { icon: LinkedinIcon, label: "linkedin", value: "SIDIAHMED BERRAYE", href: profile.linkedin },
     { icon: GithubIcon, label: "github", value: profile.githubUser, href: profile.github },
   ];
 
