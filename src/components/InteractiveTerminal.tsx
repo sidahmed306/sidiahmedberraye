@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "./LangProvider";
-import { profile, projects, skills, languagesSpoken } from "@/data/profile";
+import { profile, projects, skills, languagesSpoken, experiences, education } from "@/data/profile";
 
 type Line = { type: "input" | "output" | "system"; content: React.ReactNode; id: number };
 
@@ -79,7 +79,7 @@ export function InteractiveTerminal() {
             </div>
             <div>
               <span className="text-terminal-purple">role:</span>{" "}
-              <span className="text-terminal-cyan">{profile.role}</span>
+              <span className="text-terminal-cyan">{t.hero.role}</span>
             </div>
             <div>
               <span className="text-terminal-purple">location:</span> {profile.location}
@@ -93,7 +93,7 @@ export function InteractiveTerminal() {
           <div className="space-y-1">
             {skills.map((s) => (
               <div key={s.name} className="flex justify-between text-sm">
-                <span style={{ color: s.color }}>● {s.name}</span>
+                <span className="text-terminal-cyan">● {s.name}</span>
                 <span className="text-terminal-dim">{"★".repeat(s.level)}{"☆".repeat(5 - s.level)}</span>
               </div>
             ))}
@@ -128,10 +128,34 @@ export function InteractiveTerminal() {
         break;
       case "education":
         output = (
-          <div className="text-sm space-y-1">
-            <div className="text-terminal-cyan font-bold">{t.education.degree}</div>
-            <div className="text-terminal-text">{t.education.school}</div>
-            <div className="text-terminal-dim">{t.education.year} — {t.education.current}</div>
+          <div className="text-sm space-y-2">
+            {education.map((ed) => (
+              <div key={ed.period}>
+                <div className="text-terminal-cyan font-bold">{ed.degree[lang]}</div>
+                <div className="text-terminal-text">{ed.school}</div>
+                <div className="text-terminal-dim">
+                  {ed.period}
+                  {ed.current ? ` — ${t.education.current}` : ""}
+                </div>
+              </div>
+            ))}
+          </div>
+        );
+        break;
+      case "experience":
+      case "stages":
+        output = (
+          <div className="text-sm space-y-3">
+            {experiences.map((exp) => (
+              <div key={exp.slug}>
+                <div className="text-terminal-cyan font-bold">
+                  {exp.company ? `${exp.company} — ` : ""}
+                  {exp.companyFull[lang]}
+                </div>
+                <div className="text-terminal-text">{exp.role[lang]}</div>
+                <div className="text-terminal-dim text-xs">{exp.period[lang]}</div>
+              </div>
+            ))}
           </div>
         );
         break;
@@ -145,7 +169,7 @@ export function InteractiveTerminal() {
               </a>
             </div>
             <div>
-              <span className="text-terminal-purple">phone:</span> {profile.phone}
+              <span className="text-terminal-purple">phone:</span> {profile.phone} / {profile.phone2}
             </div>
             <div>
               <span className="text-terminal-purple">linkedin:</span>{" "}
@@ -188,7 +212,7 @@ export function InteractiveTerminal() {
           <div className="text-terminal-cyan">
             {profile.username}
             <div className="text-xs text-terminal-dim mt-1">
-              {profile.role} @ {profile.location}
+              {t.hero.role} @ {profile.location}
             </div>
           </div>
         );

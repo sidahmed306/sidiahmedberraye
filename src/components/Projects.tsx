@@ -10,7 +10,7 @@ export function Projects() {
   return (
     <section id="projects" className="py-20 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
-        <SectionHeader command={t.projects.command} title={t.projects.title} index="03" />
+        <SectionHeader command={t.projects.command} title={t.projects.title} index="04" />
 
         <div className="grid md:grid-cols-2 gap-6">
           {projects.map((project, idx) => {
@@ -51,6 +51,7 @@ export function Projects() {
                     </div>
                   </div>
 
+                  {(project.liveUrl || project.githubUrl) && (
                   <div className="flex flex-wrap gap-3 pt-4 border-t border-terminal-border">
                     {project.liveUrl && (
                       <span className="text-sm text-terminal-green group-hover:text-terminal-cyan transition-colors flex items-center gap-1">
@@ -69,6 +70,7 @@ export function Projects() {
                       </a>
                     )}
                   </div>
+                  )}
                 </div>
               </>
             );

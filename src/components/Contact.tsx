@@ -45,52 +45,23 @@ export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
 
-  const onSubmit = async (e: React.FormEvent) => {
+  // Ouvre l'application mail du visiteur avec le message déjà rempli
+  // (aucun service externe ni clé nécessaire).
+  const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("sending");
-
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-
-    if (!serviceId || !templateId || !publicKey) {
-      console.error("EmailJS env vars missing (NEXT_PUBLIC_EMAILJS_*)");
-      setStatus("error");
-      return;
-    }
-
-    try {
-      const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          service_id: serviceId,
-          template_id: templateId,
-          user_id: publicKey,
-          template_params: {
-            name: form.name,
-            email: form.email,
-            subject: form.subject,
-            message: form.message,
-            time: new Date().toLocaleString("fr-FR", { timeZone: "Africa/Nouakchott" }),
-          },
-        }),
-      });
-      if (!res.ok) {
-        const errorBody = await res.text();
-        throw new Error(`EmailJS ${res.status}: ${errorBody}`);
-      }
-      setStatus("success");
-      setForm({ name: "", email: "", subject: "", message: "" });
-    } catch (err) {
-      console.error("📧 EmailJS error:", err);
-      setStatus("error");
-    }
+    const body = `${form.message}\n\n— ${form.name}\n${form.email}`;
+    const href =
+      `mailto:${profile.email}` +
+      `?subject=${encodeURIComponent(form.subject)}` +
+      `&body=${encodeURIComponent(body)}`;
+    window.location.href = href;
+    setStatus("success");
   };
 
   const contacts: { icon: ReactNode; label: string; value: string; href: string }[] = [
     { icon: EmailIcon, label: "email", value: profile.email, href: `mailto:${profile.email}` },
     { icon: PhoneIcon, label: "phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
+    { icon: PhoneIcon, label: "phone", value: profile.phone2, href: `tel:${profile.phone2.replace(/\s/g, "")}` },
     {
       icon: WhatsappIcon,
       label: "whatsapp",
@@ -104,7 +75,7 @@ export function Contact() {
   return (
     <section id="contact" className="py-20 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
-        <SectionHeader command={t.contact.command} title={t.contact.title} index="05" />
+        <SectionHeader command={t.contact.command} title={t.contact.title} index="07" />
 
         <p className="text-terminal-text mb-8 text-lg">
           <span className="text-terminal-green">$</span> {t.contact.intro}
@@ -173,7 +144,7 @@ export function Contact() {
             <p className="text-sm text-terminal-comment">{t.contact.direct}</p>
             {contacts.map((c) => (
               <a
-                key={c.label}
+                key={`${c.label}-${c.value}`}
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"

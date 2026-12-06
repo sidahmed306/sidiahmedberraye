@@ -18,9 +18,11 @@ export function Navbar() {
 
   const links = [
     { href: "#about", label: t.nav.about },
+    { href: "#experience", label: t.nav.experience },
     { href: "#skills", label: t.nav.skills },
     { href: "#projects", label: t.nav.projects },
     { href: "#education", label: t.nav.education },
+    { href: "#cv", label: t.nav.cv },
     { href: "#contact", label: t.nav.contact },
   ];
 
@@ -35,11 +37,11 @@ export function Navbar() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
         <a href="#home" className="flex items-center gap-2 font-bold text-terminal-cyan">
           <span className="text-terminal-green">$</span>
-          <span className="glow-cyan">sidahmed.dev</span>
+          <span className="glow-cyan tracking-wide text-sm sm:text-base">SIDIAHMED BERRAYE</span>
         </a>
 
         {/* Desktop menu */}
-        <ul className="hidden md:flex items-center gap-6 text-sm">
+        <ul className="hidden lg:flex items-center gap-5 text-sm">
           {links.map((link) => (
             <li key={link.href}>
               <a
@@ -100,7 +102,7 @@ export function Navbar() {
           {/* Mobile menu button */}
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden text-terminal-cyan p-2"
+            className="lg:hidden text-terminal-cyan p-2"
             aria-label="Menu"
           >
             {open ? "✕" : "☰"}
@@ -110,7 +112,7 @@ export function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <ul className="md:hidden flex flex-col gap-3 px-6 pb-4 border-t border-terminal-border bg-terminal-bg/95 backdrop-blur-md">
+        <ul className="lg:hidden flex flex-col gap-3 px-6 pb-4 border-t border-terminal-border bg-terminal-bg/95 backdrop-blur-md">
           {links.map((link) => (
             <li key={link.href}>
               <a

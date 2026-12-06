@@ -4,12 +4,16 @@ import { LangProvider } from "@/components/LangProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Sidahmed Berraye — Full-Stack Developer",
+  title: "SIDIAHMED BERRAYE — Administrateur Systèmes, Réseaux & Développement",
   description:
-    "Portfolio de Sidahmed Berraye, développeur full-stack basé à Nouakchott, Mauritanie. Spécialisé en Next.js, React, Laravel et Supabase.",
+    "Portfolio et CV de SIDIAHMED BERRAYE, étudiant en Licence 3 d'Informatique de Gestion à l'ISCAE (Nouakchott), administrateur systèmes, réseaux & développement, avec une base solide en cybersécurité. Certifié AWS (DevOps, CI/CD). Stages à la BCM, à la SNIM et à la SNDE.",
   keywords: [
-    "Sidahmed Berraye",
-    "Full-Stack Developer",
+    "SIDIAHMED BERRAYE",
+    "Administrateur systèmes",
+    "Réseaux",
+    "Cybersécurité",
+    "AWS",
+    "DevOps",
     "Next.js",
     "React",
     "Laravel",
@@ -17,10 +21,10 @@ export const metadata: Metadata = {
     "Mauritanie",
     "Portfolio",
   ],
-  authors: [{ name: "Sidahmed Berraye" }],
+  authors: [{ name: "SIDIAHMED BERRAYE" }],
   openGraph: {
-    title: "Sidahmed Berraye — Full-Stack Developer",
-    description: "Portfolio développeur full-stack — Nouakchott, Mauritanie.",
+    title: "SIDIAHMED BERRAYE — Administrateur Systèmes, Réseaux & Développement",
+    description: "Administrateur systèmes, réseaux & développement — cybersécurité, AWS. Nouakchott, Mauritanie.",
     type: "website",
   },
 };

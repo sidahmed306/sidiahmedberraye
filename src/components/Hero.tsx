@@ -2,7 +2,7 @@
 
 import { useLang } from "./LangProvider";
 import { Typewriter } from "./Typewriter";
-import { profile } from "@/data/profile";
+import { profile, getAge } from "@/data/profile";
 
 function ProfileAvatar() {
   const src = profile.photoUrl ?? "/profile-placeholder.svg";
@@ -80,11 +80,11 @@ export function Hero() {
                   <span className="text-terminal-purple">@</span>
                   {profile.location}
                 </span>
-                <span>
-                  <span className="text-terminal-purple">$</span> 20 ans
+                <span suppressHydrationWarning>
+                  <span className="text-terminal-purple">$</span> {getAge()} {t.hero.age}
                 </span>
                 <span>
-                  <span className="text-terminal-purple">~</span> Informatique de Gestion
+                  <span className="text-terminal-purple">~</span> {t.hero.field}
                 </span>
               </div>
 

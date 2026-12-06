@@ -2,14 +2,14 @@
 
 import { useLang } from "./LangProvider";
 import { SectionHeader } from "./SectionHeader";
-import { profile, projects } from "@/data/profile";
+import { profile, projects, experiences, qualities } from "@/data/profile";
 
 export function About() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   const stats = [
     { value: projects.length.toString(), label: t.about.stats.projects, color: "text-terminal-cyan" },
-    { value: "2+", label: t.about.stats.experience, color: "text-terminal-green" },
+    { value: String(experiences.filter((e) => e.type === "internship").length), label: t.about.stats.experience, color: "text-terminal-green" },
     { value: "∞", label: t.about.stats.coffee, color: "text-terminal-yellow" },
     { value: "24/7", label: t.about.stats.learning, color: "text-terminal-purple" },
   ];
@@ -34,7 +34,7 @@ export function About() {
                 </div>
                 <div className="flex gap-2">
                   <span className="text-terminal-purple">role:</span>
-                  <span className="text-terminal-cyan">{profile.role}</span>
+                  <span className="text-terminal-cyan">{t.hero.role}</span>
                 </div>
                 <div className="flex gap-2">
                   <span className="text-terminal-purple">location:</span>
@@ -46,6 +46,22 @@ export function About() {
                     <span className="w-2 h-2 rounded-full bg-terminal-green animate-pulse" />
                     available_for_hire
                   </span>
+                </div>
+              </div>
+
+              <div className="mt-6 pt-6 border-t border-terminal-border">
+                <div className="text-xs text-terminal-comment mb-3">
+                  // {lang === "fr" ? "qualités" : "strengths"}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {qualities.map((q) => (
+                    <span
+                      key={q.fr}
+                      className="text-xs px-2 py-1 bg-terminal-bg border border-terminal-border rounded text-terminal-green"
+                    >
+                      {q[lang]}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>

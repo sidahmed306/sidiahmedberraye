@@ -9,7 +9,7 @@ export function Footer() {
   return (
     <footer className="py-8 px-4 sm:px-6 border-t border-terminal-border no-print">
       <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-        <p className="text-terminal-dim">
+        <p className="text-terminal-dim" suppressHydrationWarning>
           <span className="text-terminal-green">$</span> echo &quot;© {new Date().getFullYear()}{" "}
           <span className="text-terminal-cyan">{profile.name}</span> — {t.footer.rights}&quot;
         </p>

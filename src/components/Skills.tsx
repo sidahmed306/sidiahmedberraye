@@ -4,9 +4,10 @@ import { useLang } from "./LangProvider";
 import { SectionHeader } from "./SectionHeader";
 import { skills, languagesSpoken } from "@/data/profile";
 
-const categoryOrder: ("frontend" | "backend" | "languages" | "database" | "tools")[] = [
-  "frontend",
+const categoryOrder: ("systems" | "frontend" | "backend" | "languages" | "database" | "tools")[] = [
+  "systems",
   "backend",
+  "frontend",
   "languages",
   "database",
   "tools",
@@ -18,7 +19,7 @@ export function Skills() {
   return (
     <section id="skills" className="py-20 px-4 sm:px-6 bg-terminal-surface/30">
       <div className="max-w-5xl mx-auto">
-        <SectionHeader command={t.skills.command} title={t.skills.title} index="02" />
+        <SectionHeader command={t.skills.command} title={t.skills.title} index="03" />
 
         <div className="grid md:grid-cols-2 gap-6">
           {categoryOrder.map((cat) => {
@@ -47,12 +48,8 @@ export function Skills() {
                       </div>
                       <div className="h-1.5 bg-terminal-bg rounded-full overflow-hidden">
                         <div
-                          className="h-full rounded-full transition-all duration-500"
-                          style={{
-                            width: `${(skill.level / 5) * 100}%`,
-                            background: `linear-gradient(90deg, ${skill.color}aa, ${skill.color})`,
-                            boxShadow: `0 0 8px ${skill.color}55`,
-                          }}
+                          className="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-terminal-cyan/70 to-terminal-cyan shadow-[0_0_8px_rgb(var(--terminal-cyan)/0.35)]"
+                          style={{ width: `${(skill.level / 5) * 100}%` }}
                         />
                       </div>
                     </li>
