@@ -6,7 +6,7 @@ import { profile } from "@/data/profile";
 
 // Code de vérification Google Search Console (méthode « Balise HTML »).
 // Colle ici uniquement la valeur de content="..." donnée par Google.
-const GOOGLE_SITE_VERIFICATION = "";
+const GOOGLE_SITE_VERIFICATION = "rZAuUBNU9u0fhgEpmQtwbtTpyENLfS7Z2H-UcfC8q2s";
 
 const title = "SIDIAHMED BERRAYE — Administrateur Systèmes, Réseaux & Développement";
 const description =
