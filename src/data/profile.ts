@@ -1,5 +1,9 @@
 export const profile = {
   name: "SIDIAHMED BERRAYE",
+  // Adresse publique du site (utilisée pour Google : sitemap, robots, liens canoniques)
+  siteUrl: "https://sidiahmedberraye.vercel.app",
+  // Autres écritures du nom, pour que Google relie les recherches au site
+  alternateNames: ["Sidiahmed Berraye", "Sidahmed Berraye", "Sid Ahmed Berraye", "Sid Ahmed Berrayeh", "Sidi Ahmed Berraye"],
   username: "sidahmed",
   title: { fr: "Étudiant en Informatique de Gestion", en: "Management Computing Student" },
   location: "Nouakchott, Mauritanie",
